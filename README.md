@@ -1,30 +1,32 @@
-# Bitcoin and Diverse Asset Trading Simulator
+# Bitcoin and Diverse Asset Trading Simulator (Visual Edition)
 
-A sophisticated trading simulator that fetches real-world market data and uses Geometric Brownian Motion (GBM) to simulate future price paths and optimize trading strategies.
+A sophisticated trading simulator with a visual dashboard, using real-world market data and Geometric Brownian Motion (GBM) to simulate future price paths and optimize trading strategies across multiple timeframes.
 
 ## Features
+- **Visual Dashboard**: Interactive UI built with Streamlit and Plotly.
+- **Multi-Timeframe Analysis**: Loops and tests strategies for 1 Day, 1 Week, 1 Month, 3 Months, 6 Months, and 1 Year.
 - **Diverse Portfolio**: Supports BTC-USD, ETH-USD, NVDA, AAPL, and SPY.
-- **Real-World Integration**: Fetches 1 year of historical data using `yfinance` to calculate drift and volatility.
-- **GBM Simulation**: Simulates 60 days of future prices.
-- **Monte Carlo Optimization**: Runs 100 simulations per asset to find the best-performing strategy (Golden Cross or RSI) based on historical volatility profiles.
-- **Backtesting**: Handles fractional shares and records all trades in a detailed daily ledger.
-- **Performance Reporting**: Compares optimized strategies against a baseline Golden Cross (7/30) strategy.
+- **Monte Carlo Optimization**: Finds the best-performing strategy (Golden Cross or RSI) for current volatility profiles.
+- **Strategy Insights**: Highlights the "Best Strategy Right Now" and the "Worst Strategy" based on simulated performance.
+- **Detailed Timeline**: Visualizes exactly when "Buy" and "Sell" actions occurred on the price chart.
 
 ## Setup Instructions for GitHub Codespaces
 
 1. **Install Dependencies**:
    ```bash
-   pip install yfinance pandas numpy
+   pip install yfinance pandas numpy streamlit plotly
    ```
 
-2. **Run the Simulator**:
+2. **Run the Dashboard**:
    ```bash
-   python3 trading_simulator.py
+   streamlit run app.py
    ```
 
-## Outputs
-- **Terminal Summary**: A detailed report of each asset's performance and the overall portfolio return.
-- **daily_ledger.csv**: A day-by-day record of all actions (Buy/Sell/Hold), prices, cash, holdings, and total value in both USD and AED.
+## Usage
+- Select an **Asset** from the sidebar.
+- Click **Run Global Analysis** to simulate all timeframes.
+- View the **Best** and **Worst** strategy recommendations.
+- Select a specific timeframe to see the interactive price chart and trade markers.
 
-## Configuration
-The simulator starts with **100 AED** per asset. The simulation runs for **60 days** in the future based on the calculated drift and volatility from the last year of market data.
+## Technical Details
+The simulator uses 1 year of historical data to calculate daily drift and volatility. It then generates future price paths using GBM. Strategies are optimized by running a grid search across 100 random paths to ensure robustness and avoid look-ahead bias.
